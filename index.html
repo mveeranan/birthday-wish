@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komal — Starry Night 🌌</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Georgia,'Noto Serif Devanagari',serif;color:#f3eaff;overflow:hidden;transition:background .6s ease;
+background:radial-gradient(circle at 50% 120%,#3a2b6b 0,#1a1340 45%,#0c0a24 100%)}
+/* Galaxy Nebula sky */
+body{background:radial-gradient(circle at 28% 22%,#2e1a63 0,transparent 42%),radial-gradient(circle at 82% 82%,#6e2a5c 0,transparent 44%),linear-gradient(160deg,#140a2c,#060414)}
+#sky{position:fixed;inset:0;z-index:0}
+.ui{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:calc(clamp(64px,17vw,92px) + 40px) 20px 20px;transition:opacity .5s}
+.ui.dim{opacity:0;pointer-events:none}
+.eyebrow{font:700 12px Arial;letter-spacing:3px;text-transform:uppercase;color:#c9b8ff;max-width:70%}
+h1{font-size:clamp(24px,6vw,44px);margin:10px auto;color:#fff;text-shadow:0 0 24px #a98cff88;max-width:88%}
+p{font-size:clamp(15px,3.6vw,18px);line-height:1.6;max-width:460px;color:#e7ddff}
+.moon{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:clamp(64px,17vw,92px);height:clamp(64px,17vw,92px);border-radius:50%;overflow:hidden;
+background:radial-gradient(circle at 35% 35%,#fff7e6,#ffe9b0);display:flex;align-items:center;justify-content:center;font:800 clamp(11px,2.9vw,14px) Arial;color:#4a3209;z-index:4;
+animation:moonGlow 4s ease-in-out infinite,moonFloat 6s ease-in-out infinite}
+.moon::before{content:'';position:absolute;inset:-40%;z-index:0;
+background:conic-gradient(from 0deg,transparent,#fffdf2cc,transparent 38%,transparent 62%,#fff6d9aa,transparent);
+animation:moonSheen 7s linear infinite;opacity:.38}
+.moon::after{content:'';position:absolute;inset:0;border-radius:50%;z-index:1;
+background:radial-gradient(circle at 68% 72%,#e9c97e55,transparent 42%),radial-gradient(circle at 30% 60%,#e9c97e44,transparent 30%)}
+.moon span{position:relative;z-index:3;font-weight:800;color:#4a3209;text-shadow:0 1px 2px #ffffffcc,0 0 2px #ffffff;animation:moonWig 3.5s ease-in-out infinite}
+@keyframes moonGlow{0%,100%{box-shadow:0 0 28px #ffe9b077,0 0 60px #ffe9b033}50%{box-shadow:0 0 48px #fff2c2,0 0 110px #ffe9b077}}
+@keyframes moonFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes moonSheen{to{transform:rotate(360deg)}}
+@keyframes moonWig{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* animated emoji glyphs */
+.aemoji{display:inline-block;animation:emojiPop 1.8s ease-in-out infinite;transform-origin:center}
+.aemoji:nth-child(2n){animation-duration:2.3s}
+.aemoji:nth-child(3n){animation-duration:2.7s;animation-name:emojiWig}
+@keyframes emojiPop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(1.1) rotate(4deg)}}
+@keyframes emojiWig{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-3px) rotate(8deg)}}
+.star{position:absolute;cursor:pointer;font-size:30px;filter:drop-shadow(0 0 10px #fff6);transition:transform .25s;z-index:3;
+animation:twLight 2.6s ease-in-out infinite,twScale 3.4s ease-in-out infinite,floatStar 5.5s ease-in-out infinite}
+.star:hover{transform:scale(1.4) rotate(-8deg)}
+.star.done{pointer-events:none;animation:glowpulse 1.8s ease-in-out infinite,heartBob 2.2s ease-in-out infinite,heartScale 1.8s ease-in-out infinite}
+@keyframes twLight{0%,100%{opacity:1;filter:drop-shadow(0 0 8px #fff8) drop-shadow(0 0 16px #ffe9a060)}50%{opacity:.5;filter:drop-shadow(0 0 4px #fff4)}}
+@keyframes twScale{0%,100%{scale:1;rotate:0deg}50%{scale:1.18;rotate:10deg}}
+@keyframes floatStar{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes glowpulse{0%,100%{filter:drop-shadow(0 0 8px #ff8ec0) drop-shadow(0 0 16px #ff8ec0aa)}50%{filter:drop-shadow(0 0 18px #ffb3d6) drop-shadow(0 0 32px #ff8ec0)}}
+@keyframes heartBob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes heartScale{0%,100%{scale:1}50%{scale:1.18}}
+/* message card: centered, stays until next tap */
+.msg{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);z-index:5;
+width:min(430px,86%);background:#ffffff16;border:1px solid #ffffff3a;backdrop-filter:blur(10px);
+padding:22px 24px;border-radius:20px;box-shadow:0 20px 60px #0006;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
+.msg.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.msg .n{font:700 12px Arial;letter-spacing:2px;color:#ffc2e0;text-transform:uppercase;margin-bottom:8px}
+.msg .t{font-size:clamp(17px,4vw,20px);line-height:1.6;color:#fff}
+.msg .hint{margin-top:14px;font:12px Arial;color:#cbbaff}
+.count{position:fixed;top:16px;left:16px;font:700 13px Arial;color:#cbbaff;z-index:4}
+.btn{border:0;border-radius:999px;padding:13px 26px;margin-top:18px;background:linear-gradient(135deg,#9a7bff,#6f55e0);color:#fff;font:700 15px Arial;cursor:pointer;box-shadow:0 8px 24px #6f55e066}
+/* click fx */
+.ring{position:fixed;z-index:4;border:2px solid #ffb3d6;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+.spark{position:fixed;z-index:4;pointer-events:none;font-size:16px;transform:translate(-50%,-50%)}
+.shoot{position:fixed;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 14px 6px #fff,0 0 40px 10px #b9a6ff;z-index:6;top:-20px;left:-20px}
+.final{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;
+background:radial-gradient(circle at 50% 50%,#2a2160ee,#0c0a24f2)}
+.final.show{display:flex}
+.letter{background:#ffffff10;border:1px solid #ffffff2a;border-radius:20px;padding:26px 24px;max-width:490px;text-align:left;line-height:1.85;font-size:17px}
+.letter .greet{font-size:21px;font-weight:bold;color:#fff;margin:0 0 10px}
+.letter p{margin:0 0 14px}
+.letter .bday{text-align:center;font-size:clamp(20px,5vw,26px);font-weight:800;color:#fff;margin:20px 0 6px;text-shadow:0 0 18px #ff9ec4aa}
+.letter .sign{margin:16px 0 0;text-align:right;font-style:italic;font-size:19px;color:#e9c2ff;line-height:1.5}
+.letter .sign b{font-style:normal;font-weight:800;color:#fff}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="moon"><span>Komal 🌙</span></div>
+
+<div class="ui" id="intro">
+ <div class="eyebrow">A starry night, just for Komal ❤️🌌</div>
+ <h1 class="rich">Tap the stars in the sky… ✨</h1>
+ <p class="rich">Every twinkling star is hiding a little message just for you. 💌 Find all five — and then, a special wish awaits! 😉🌠</p>
+</div>
+
+<div class="msg" id="msg">
+ <div class="t" id="msgT"></div>
+ <div class="hint" id="msgH">Tap the next star ✨</div>
+ <button class="btn rich" id="msgBtn" style="display:none;margin-top:14px;padding:11px 24px" onclick="goWish()">See my wish 🌠</button>
+</div>
+
+<div class="final" id="final">
+ <div class="letter">
+  <p class="greet rich">Dear Komal, 💌</p>
+  <p class="rich">You saw a shooting star, didn't you? 🌠 So close your eyes and make a wish… ✨</p>
+  <p class="rich">My wish for you? 💭 May life surprise you with happiness 🎁, give you countless reasons to smile 😊, and bring you everything you've been silently wishing for. 💫</p>
+  <p class="rich">And honestly, I don't want to be just a passing chapter in your life. 😊💜</p>
+  <p class="bday rich">Happy Birthday, Komal! 🎂❤️</p>
+  <p class="sign rich">Yours always,<br><b>Veera</b> 💜</p>
+ </div>
+ <button class="btn rich" onclick="burst()">Shower more stars ✨🌟</button>
+</div>
+
+<script>
+// wrap every emoji glyph in an animated span
+const EMO=/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
+function animEmoji(t){return t.replace(EMO,m=>`<span class="aemoji">${m}</span>`);}
+window.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.rich').forEach(el=>{el.innerHTML=animEmoji(el.innerHTML);});
+});
+const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,stars=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;stars=[];for(let i=0;i<120;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4,a:Math.random()});}
+size();addEventListener('resize',size);
+function draw(){x.clearRect(0,0,W,H);for(const s of stars){s.a+=(Math.random()-.5)*.05;s.a=Math.max(.1,Math.min(1,s.a));x.globalAlpha=s.a;x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();}x.globalAlpha=1;requestAnimationFrame(draw);}draw();
+
+const notes=[
+ "Your smile? — simply the best. 😄 Don't tell anyone, but it genuinely is. ✨",
+ "You're stronger than you think 💪 and far more special than you realise. ❤️",
+ "I'm a huge fan of the Bangalore-days version of you! 🌆😄❤️",
+ "I think you deserve a little extra appreciation 🌸 — especially from me. 🥰",
+ "This final star has a little piece of my heart in it. ⭐ I may not always have the courage to express it, but I truly wish to have you in my life, always. 🥰 You mean more to me than you probably realise, Komal. 💜 Now close your eyes… I've got one last little surprise for you! 🌠"
+];
+let got=0;const positions=[[16,63],[82,65],[38,74],[68,78],[50,86]];
+positions.forEach((p,i)=>{
+ const s=document.createElement('div');s.className='star';s.textContent='⭐';
+ s.style.left=p[0]+'vw';s.style.top=p[1]+'vh';s.style.animationDelay=(i*.4)+'s';
+ s.onclick=(ev)=>{
+  if(s.classList.contains('done'))return;
+  s.classList.add('done');s.textContent='💖';got++;
+  document.getElementById('intro').classList.add('dim');
+  starFx(ev.clientX,ev.clientY);
+  const m=document.getElementById('msg');
+  document.getElementById('msgT').innerHTML=animEmoji(notes[got-1]);
+  document.getElementById('msgBtn').style.display='none';
+  document.getElementById('msgH').textContent=(got===5)?'':'Tap the next star ✨';
+  m.classList.add('show');
+  if(got===5){document.getElementById('msgBtn').style.display='inline-block';}
+ };
+ document.body.appendChild(s);
+});
+// tap-elsewhere keeps card; card itself closes on its own tap so a hidden star behind it can be reached
+document.getElementById('msg').addEventListener('click',function(e){if(e.target===this&&document.getElementById('msgBtn').style.display==='none')this.classList.remove('show');});
+function goWish(){document.getElementById('msg').classList.remove('show');shootingStar();}
+
+function starFx(cx,cy){
+ // ripple ring
+ const ring=document.createElement('div');ring.className='ring';ring.style.left=cx+'px';ring.style.top=cy+'px';ring.style.width='10px';ring.style.height='10px';document.body.appendChild(ring);
+ ring.animate([{width:'10px',height:'10px',opacity:.9},{width:'130px',height:'130px',opacity:0}],{duration:700,easing:'ease-out'});
+ setTimeout(()=>ring.remove(),700);
+ // sparks
+ const sp=['✨','💫','⭐','💖'];
+ for(let k=0;k<10;k++){const e=document.createElement('div');e.className='spark';e.textContent=sp[Math.floor(Math.random()*sp.length)];
+  e.style.left=cx+'px';e.style.top=cy+'px';document.body.appendChild(e);
+  const ang=Math.random()*6.28,dist=40+Math.random()*55;
+  e.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(${Math.cos(ang)*dist-50}%,${Math.sin(ang)*dist-50}%) scale(1.1)`,opacity:0}],{duration:650+Math.random()*300,easing:'ease-out'});
+  setTimeout(()=>e.remove(),950);
+ }
+}
+function oneShooter(){
+ const sh=document.createElement('div');sh.className='shoot';
+ sh.style.left=(Math.random()*45)+'vw';sh.style.top=(Math.random()*25)+'vh';
+ document.body.appendChild(sh);
+ const dx=innerWidth*(0.45+Math.random()*0.3),dy=innerHeight*(0.4+Math.random()*0.3);
+ sh.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${dx}px,${dy}px)`,opacity:0}],{duration:1300+Math.random()*400,easing:'ease-in'});
+ setTimeout(()=>sh.remove(),1700);
+}
+let skyTimer=null;
+function startSky(){
+ if(skyTimer)return;
+ skyTimer=setInterval(()=>{oneShooter();if(Math.random()<0.5)setTimeout(oneShooter,600);},2000);
+}
+function shootingStar(){
+ oneShooter();
+ setTimeout(()=>{document.getElementById('final').classList.add('show');burst();startSky();},1500);
+}
+function burst(){const s=['⭐','✨','💜','🌠','💫','💖'];for(let k=0;k<32;k++){let e=document.createElement('span');e.textContent=s[Math.floor(Math.random()*s.length)];e.style.position='fixed';e.style.left=Math.random()*100+'vw';e.style.top='-30px';e.style.fontSize=(16+Math.random()*20)+'px';e.style.zIndex=9;e.style.pointerEvents='none';const spin=(Math.random()<.5?-1:1)*(360+Math.random()*540),sway=(Math.random()-.5)*160;document.body.appendChild(e);e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${sway}px,115vh) rotate(${spin}deg)`,opacity:0}],{duration:3200+Math.random()*2600,easing:'ease-in'});setTimeout(()=>e.remove(),6200);}}
+</script>
+</body>
+</html>
