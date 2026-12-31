@@ -7,7 +7,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:Georgia,'Noto Serif Devanagari',serif;color:#f3eaff;overflow:hidden;transition:background .6s ease;
+body{font-family:Georgia,'Noto Serif Devanagari',serif;color:#f3eaff;overflow:hidden;touch-action:manipulation;transition:background .6s ease;
 background:radial-gradient(circle at 50% 120%,#3a2b6b 0,#1a1340 45%,#0c0a24 100%)}
 /* Galaxy Nebula sky */
 body{background:radial-gradient(circle at 28% 22%,#2e1a63 0,transparent 42%),radial-gradient(circle at 82% 82%,#6e2a5c 0,transparent 44%),linear-gradient(160deg,#140a2c,#060414)}
@@ -36,7 +36,7 @@ background:radial-gradient(circle at 68% 72%,#e9c97e55,transparent 42%),radial-g
 .aemoji:nth-child(3n){animation-duration:2.7s;animation-name:emojiWig}
 @keyframes emojiPop{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.28) rotate(-6deg)}70%{transform:scale(1.1) rotate(4deg)}}
 @keyframes emojiWig{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-3px) rotate(8deg)}}
-.star{position:absolute;cursor:pointer;font-size:30px;filter:drop-shadow(0 0 10px #fff6);transition:transform .25s;z-index:3;
+.star{position:absolute;cursor:pointer;font-size:34px;filter:drop-shadow(0 0 10px #fff6);transition:transform .25s;z-index:3;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 animation:twLight 2.6s ease-in-out infinite,twScale 3.4s ease-in-out infinite,floatStar 5.5s ease-in-out infinite}
 .star:hover{transform:scale(1.4) rotate(-8deg)}
 .star.done{pointer-events:none;animation:glowpulse 1.8s ease-in-out infinite,heartBob 2.2s ease-in-out infinite,heartScale 1.8s ease-in-out infinite}
@@ -55,7 +55,7 @@ padding:22px 24px;border-radius:20px;box-shadow:0 20px 60px #0006;opacity:0;poin
 .msg .t{font-size:clamp(17px,4vw,20px);line-height:1.6;color:#fff}
 .msg .hint{margin-top:14px;font:12px Arial;color:#cbbaff}
 .count{position:fixed;top:16px;left:16px;font:700 13px Arial;color:#cbbaff;z-index:4}
-.btn{border:0;border-radius:999px;padding:13px 26px;margin-top:18px;background:linear-gradient(135deg,#9a7bff,#6f55e0);color:#fff;font:700 15px Arial;cursor:pointer;box-shadow:0 8px 24px #6f55e066}
+.btn{border:0;border-radius:999px;padding:13px 26px;margin-top:18px;background:linear-gradient(135deg,#9a7bff,#6f55e0);color:#fff;font:700 15px Arial;cursor:pointer;box-shadow:0 8px 24px #6f55e066;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 /* click fx */
 .ring{position:fixed;z-index:4;border:2px solid #ffb3d6;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
 .spark{position:fixed;z-index:4;pointer-events:none;font-size:16px;transform:translate(-50%,-50%)}
@@ -78,7 +78,7 @@ background:radial-gradient(circle at 50% 50%,#2a2160ee,#0c0a24f2)}
 <div class="ui" id="intro">
  <div class="eyebrow">A starry night, just for Komal ❤️🌌</div>
  <h1 class="rich">Tap the stars in the sky… ✨</h1>
- <p class="rich">Every twinkling star is hiding a little message just for you. 💌 Find all five — and then, a special wish awaits! 😉🌠</p>
+ <p class="rich">Every twinkling star hides a little message for you. 💌 Find all five for a special surprise! 😉🌠</p>
 </div>
 
 <div class="msg" id="msg">
@@ -118,7 +118,7 @@ const notes=[
  "I think you deserve a little extra appreciation 🌸 — especially from me. 🥰",
  "This final star has a little piece of my heart in it. ⭐ I may not always have the courage to express it, but I truly wish to have you in my life, always. 🥰 You mean more to me than you probably realise, Komal. 💜 Now close your eyes… I've got one last little surprise for you! 🌠"
 ];
-let got=0;const positions=[[16,63],[82,65],[38,74],[68,78],[50,86]];
+let got=0;const positions=[[15,55],[83,57],[37,66],[64,70],[50,78]];
 positions.forEach((p,i)=>{
  const s=document.createElement('div');s.className='star';s.textContent='⭐';
  s.style.left=p[0]+'vw';s.style.top=p[1]+'vh';s.style.animationDelay=(i*.4)+'s';
