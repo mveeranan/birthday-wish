@@ -187,20 +187,20 @@ window.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('.rich').forEach(el=>{el.innerHTML=animEmoji(el.innerHTML);});
 });
 const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,stars=[],foundIdx=[],starEls=[];
-let started=false,answered=false,allowLeave=false;
-/* ---- emotional "please don't leave" modal ---- */
-function showLeave(){ if(started&&!answered){document.getElementById('leaveModal').classList.add('show');} }
+let started=false,answered=false,allowLeave=false,reachedFinal=false;
+/* ---- emotional "please don't leave" modal (only once the final/proposal page is reached) ---- */
+function showLeave(){ if(reachedFinal&&!answered){document.getElementById('leaveModal').classList.add('show');} }
 function stayHere(){ document.getElementById('leaveModal').classList.remove('show'); }
 function leaveAnyway(){ allowLeave=true; location.reload(); }
 function trapHistory(){ try{history.pushState(null,'',location.href);}catch(_){ } }
 // keyboard refresh (F5 / Ctrl+R / Cmd+R)
 addEventListener('keydown',e=>{
- if(started&&!answered){ const k=(e.key||'').toLowerCase();
+ if(reachedFinal&&!answered){ const k=(e.key||'').toLowerCase();
   if(k==='f5'||((e.ctrlKey||e.metaKey)&&k==='r')){e.preventDefault();showLeave();}
  }
 });
 // back button / swipe-back
-addEventListener('popstate',()=>{ if(started&&!answered){ trapHistory(); showLeave(); } });
+addEventListener('popstate',()=>{ if(reachedFinal&&!answered){ trapHistory(); showLeave(); } });
 // (Option B) No native grey "Reload site?" box. Pull-to-refresh is blocked via CSS,
 // back-button and F5/Ctrl+R show the sweet modal; the address-bar reload stays unguarded by design.
 /* ---- count how many times she says Yes (no database; free counter) ---- */
@@ -279,7 +279,7 @@ function startSky(){
 }
 function shootingStar(){
  oneShooter();
- setTimeout(()=>{document.getElementById('final').classList.add('show');revealLetter();burst();startSky();},1500);
+ setTimeout(()=>{document.getElementById('final').classList.add('show');reachedFinal=true;trapHistory();revealLetter();burst();startSky();},1500);
 }
 function revealLetter(){
  const ps=document.querySelectorAll('.final .letter p');
@@ -287,7 +287,7 @@ function revealLetter(){
  setTimeout(()=>document.getElementById('proposal').classList.add('in'),300+ps.length*520);
 }
 /* tap-to-begin */
-function begin(){started=true;trapHistory();document.getElementById('enter').classList.add('hide');startAmbient();}
+function begin(){started=true;document.getElementById('enter').classList.add('hide');startAmbient();}
 document.getElementById('enterBtn').addEventListener('click',begin);
 /* ambient shooting stars during the hunt */
 let ambient=null;
