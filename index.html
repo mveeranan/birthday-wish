@@ -6,7 +6,7 @@
 <title>Komal — Starry Night 🌌</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;overscroll-behavior:none}
 body{font-family:Georgia,'Noto Serif Devanagari',serif;color:#f3eaff;overflow:hidden;touch-action:manipulation;transition:background .6s ease;
 background:radial-gradient(circle at 50% 120%,#3a2b6b 0,#1a1340 45%,#0c0a24 100%)}
 /* Galaxy Nebula sky */
@@ -14,12 +14,25 @@ body{background:radial-gradient(circle at 28% 22%,#2e1a63 0,transparent 42%),rad
 #sky{position:fixed;inset:0;z-index:0}
 .ui{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:calc(clamp(64px,17vw,92px) + 40px) 20px 20px;transition:opacity .5s}
 .ui.dim{opacity:0;pointer-events:none}
-.eyebrow{font:700 12px Arial;letter-spacing:3px;text-transform:uppercase;color:#c9b8ff;max-width:70%}
+.eyebrow{font:800 clamp(12px,3.1vw,15px) Arial;letter-spacing:3px;text-transform:uppercase;max-width:86%;
+background:linear-gradient(90deg,#b9a6ff,#ffc2e0,#9ad0ff,#ffd98a,#b9a6ff);background-size:250% auto;
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+animation:shimmer 4.5s linear infinite;filter:drop-shadow(0 0 10px #ffffff22)}
+@keyframes shimmer{to{background-position:250% center}}
+.eyebrow .tagem{-webkit-text-fill-color:initial;color:initial;-webkit-background-clip:initial;background-clip:initial}
 h1{font-size:clamp(24px,6vw,44px);margin:10px auto;color:#fff;text-shadow:0 0 24px #a98cff88;max-width:88%}
 p{font-size:clamp(15px,3.6vw,18px);line-height:1.6;max-width:460px;color:#e7ddff}
-.moon{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:clamp(64px,17vw,92px);height:clamp(64px,17vw,92px);border-radius:50%;overflow:hidden;
-background:radial-gradient(circle at 35% 35%,#fff7e6,#ffe9b0);display:flex;align-items:center;justify-content:center;font:800 clamp(11px,2.9vw,14px) Arial;color:#4a3209;z-index:4;
-animation:moonGlow 4s ease-in-out infinite,moonFloat 6s ease-in-out infinite}
+.moonwrap{position:fixed;top:20px;left:50%;transform:translateX(-50%);width:clamp(64px,17vw,92px);height:clamp(64px,17vw,92px);z-index:4;animation:moonFloat 6s ease-in-out infinite}
+.halo{position:absolute;inset:-12px;border-radius:50%;border:2px solid #ffe9b066;pointer-events:none;animation:haloPulse 3.6s ease-in-out infinite}
+.halo2{inset:-22px;border-width:1px;border-color:#ffe9b033;animation-delay:.7s}
+.orbit{position:absolute;inset:-7px;pointer-events:none;animation:moonSpin 9s linear infinite}
+.orbit2{inset:-16px;animation-duration:14s;animation-direction:reverse}
+.orbit .odot{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-size:13px;filter:drop-shadow(0 0 6px #fff)}
+.moon{position:absolute;inset:0;border-radius:50%;overflow:hidden;
+background:radial-gradient(circle at 35% 35%,#fff7e6,#ffe9b0);display:flex;align-items:center;justify-content:center;font:800 clamp(11px,2.9vw,14px) Arial;color:#4a3209;
+animation:moonGlow 4s ease-in-out infinite}
+@keyframes haloPulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.18);opacity:0}}
+@keyframes moonSpin{to{transform:rotate(360deg)}}
 .moon::before{content:'';position:absolute;inset:-40%;z-index:0;
 background:conic-gradient(from 0deg,transparent,#fffdf2cc,transparent 38%,transparent 62%,#fff6d9aa,transparent);
 animation:moonSheen 7s linear infinite;opacity:.38}
@@ -60,8 +73,27 @@ padding:22px 24px;border-radius:20px;box-shadow:0 20px 60px #0006;opacity:0;poin
 .ring{position:fixed;z-index:4;border:2px solid #ffb3d6;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
 .spark{position:fixed;z-index:4;pointer-events:none;font-size:16px;transform:translate(-50%,-50%)}
 .shoot{position:fixed;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 14px 6px #fff,0 0 40px 10px #b9a6ff;z-index:6;top:-20px;left:-20px}
-.final{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;
+.final{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;overflow-y:auto;
 background:radial-gradient(circle at 50% 50%,#2a2160ee,#0c0a24f2)}
+.proposal{margin-top:18px;max-width:460px;width:100%;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.proposal.in{opacity:1;transform:none}
+.proposal .q{font:600 14px Arial;color:#cbbaff;margin:0}
+.proposal .qbig{font-size:clamp(20px,5.6vw,28px);color:#fff;margin:8px 0 18px;text-shadow:0 0 20px #ff9ec4aa}
+.opts{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;position:relative;min-height:70px}
+.btn.yes{background:linear-gradient(135deg,#ff6fae,#c7418a);box-shadow:0 8px 24px #d14f8a66;animation:btnPulse 2.2s ease-in-out infinite}
+.btn.no{background:#fff;color:#a94770;border:1px solid #f0bfd0;box-shadow:none;position:relative;transition:transform .18s ease}
+.ans{margin-top:16px;font-size:clamp(17px,4.6vw,22px);line-height:1.5;color:#fff;min-height:26px}
+/* leave modal */
+#leaveModal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:#0a0618cc;backdrop-filter:blur(7px)}
+#leaveModal.show{display:flex;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#leaveModal .box{max-width:360px;width:100%;background:linear-gradient(160deg,#261b58,#160c30);border:1px solid #ffffff26;border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 22px 70px #000b;animation:popIn .35s ease}
+@keyframes popIn{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+#leaveModal .em{font-size:48px;display:inline-block;animation:emojiPop 1.6s ease-in-out infinite}
+#leaveModal h3{color:#fff;font-size:clamp(19px,5vw,23px);margin:12px 0 6px;text-shadow:0 0 16px #ff9ec488}
+#leaveModal p{color:#d9c9ff;font-size:15px;line-height:1.55;margin:0 0 20px}
+#leaveModal .mbtns{display:flex;flex-direction:column;gap:11px}
+.btn.no-plain{background:#ffffff12;color:#e9c2ff;border:1px solid #ffffff33;box-shadow:none;margin-top:0}
 .final.show{display:flex}
 .letter{background:#ffffff10;border:1px solid #ffffff2a;border-radius:20px;padding:26px 24px;max-width:490px;text-align:left;line-height:1.85;font-size:17px}
 .letter .greet{font-size:21px;font-weight:bold;color:#fff;margin:0 0 10px}
@@ -69,14 +101,39 @@ background:radial-gradient(circle at 50% 50%,#2a2160ee,#0c0a24f2)}
 .letter .bday{text-align:center;font-size:clamp(20px,5vw,26px);font-weight:800;color:#fff;margin:20px 0 6px;text-shadow:0 0 18px #ff9ec4aa}
 .letter .sign{margin:16px 0 0;text-align:right;font-style:italic;font-size:19px;color:#e9c2ff;line-height:1.5}
 .letter .sign b{font-style:normal;font-weight:800;color:#fff}
+/* enter overlay */
+#enter{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;
+background:radial-gradient(circle at 50% 38%,#1c1446,#0a0618 75%);transition:opacity .8s}
+#enter.hide{opacity:0;pointer-events:none}
+#enter .em{font-size:54px;margin-bottom:6px;animation:moonFloat 5s ease-in-out infinite}
+#enter h1{font-size:clamp(30px,9vw,56px);color:#fff;text-shadow:0 0 30px #a98cffaa;margin:6px 0}
+#enter p{color:#d9c9ff;max-width:340px}
+.btn.big{font-size:16px;padding:15px 30px;animation:btnPulse 2.2s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 8px 24px #6f55e066}50%{box-shadow:0 8px 34px #9a7bffaa,0 0 0 6px #9a7bff22}}
+/* letter writes itself */
+.final .letter p{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.final .letter p.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <canvas id="sky"></canvas>
-<div class="moon"><span>Komal 🌙</span></div>
+
+<div id="enter">
+ <div class="em">🌙</div>
+ <h1 class="rich">For Komal 💜</h1>
+ <p class="rich">I made a little something for your special day… ✨</p>
+ <button class="btn rich big" id="enterBtn">Let the magic begin ✨🌠</button>
+</div>
+
+<div class="moonwrap">
+ <div class="halo"></div><div class="halo halo2"></div>
+ <div class="orbit"><span class="odot">⭐</span></div>
+ <div class="orbit orbit2"><span class="odot">✨</span></div>
+ <div class="moon"><span>Komal 🌙</span></div>
+</div>
 
 <div class="ui" id="intro">
- <div class="eyebrow">A starry night, just for Komal ❤️🌌</div>
+ <div class="eyebrow">A starry night, just for Komal <span class="tagem">❤️🌌</span></div>
  <h1 class="rich">Tap the stars in the sky… ✨</h1>
  <p class="rich">Every twinkling star hides a little message for you. 💌 Find all five for a special surprise! 😉🌠</p>
 </div>
@@ -85,6 +142,18 @@ background:radial-gradient(circle at 50% 50%,#2a2160ee,#0c0a24f2)}
  <div class="t" id="msgT"></div>
  <div class="hint" id="msgH">Tap the next star ✨</div>
  <button class="btn rich" id="msgBtn" style="display:none;margin-top:14px;padding:11px 24px" onclick="goWish()">See my wish 🌠</button>
+</div>
+
+<div id="leaveModal">
+ <div class="box">
+  <div class="em">🥺</div>
+  <h3 class="rich">Wait… you didn't answer yet! 💜</h3>
+  <p class="rich">My whole heart is waiting on your answer… please don't go just yet. 🌠</p>
+  <div class="mbtns">
+   <button class="btn yes" onclick="stayHere()">Okay, I'll stay 💜</button>
+   <button class="btn no-plain" onclick="leaveAnyway()">I'll think about it… 🤔</button>
+  </div>
+ </div>
 </div>
 
 <div class="final" id="final">
@@ -96,7 +165,16 @@ background:radial-gradient(circle at 50% 50%,#2a2160ee,#0c0a24f2)}
   <p class="bday rich">Happy Birthday, Komal! 🎂❤️</p>
   <p class="sign rich">Yours always,<br><b>Veera</b> 💜</p>
  </div>
- <button class="btn rich" onclick="burst()">Shower more stars ✨🌟</button>
+
+ <div class="proposal" id="proposal">
+  <p class="q rich" id="qsmall">One last little question… 🥺</p>
+  <h3 class="qbig rich" id="qbig">Will you be my life partner? 💍💜</h3>
+  <div class="opts" id="opts">
+   <button class="btn yes rich" onclick="sayYes()">Yes! 🥰💜</button>
+   <button class="btn no rich" id="noBtn" onmouseenter="dodge()" ontouchstart="dodge(event)" onclick="dodge()">Let's just be friends 😔</button>
+  </div>
+  <div class="ans rich" id="ans"></div>
+ </div>
 </div>
 
 <script>
@@ -106,10 +184,40 @@ function animEmoji(t){return t.replace(EMO,m=>`<span class="aemoji">${m}</span>`
 window.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('.rich').forEach(el=>{el.innerHTML=animEmoji(el.innerHTML);});
 });
-const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,stars=[];
+const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,stars=[],foundIdx=[],starEls=[];
+let started=false,answered=false,allowLeave=false;
+/* ---- emotional "please don't leave" modal ---- */
+function showLeave(){ if(started&&!answered){document.getElementById('leaveModal').classList.add('show');} }
+function stayHere(){ document.getElementById('leaveModal').classList.remove('show'); }
+function leaveAnyway(){ allowLeave=true; location.reload(); }
+function trapHistory(){ try{history.pushState(null,'',location.href);}catch(_){ } }
+// keyboard refresh (F5 / Ctrl+R / Cmd+R)
+addEventListener('keydown',e=>{
+ if(started&&!answered){ const k=(e.key||'').toLowerCase();
+  if(k==='f5'||((e.ctrlKey||e.metaKey)&&k==='r')){e.preventDefault();showLeave();}
+ }
+});
+// back button / swipe-back
+addEventListener('popstate',()=>{ if(started&&!answered){ trapHistory(); showLeave(); } });
+// (Option B) No native grey "Reload site?" box. Pull-to-refresh is blocked via CSS,
+// back-button and F5/Ctrl+R show the sweet modal; the address-bar reload stays unguarded by design.
+/* ---- count how many times she says Yes (no database; free counter) ---- */
+const STATS_URL='https://abacus.jasoncameron.dev/hit/starrywish-7f3a9k/yes';
+function bumpCount(){ try{ fetch(STATS_URL,{mode:'cors'}).catch(()=>{}); }catch(_){} }
 function size(){W=c.width=innerWidth;H=c.height=innerHeight;stars=[];for(let i=0;i<120;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4,a:Math.random()});}
 size();addEventListener('resize',size);
-function draw(){x.clearRect(0,0,W,H);for(const s of stars){s.a+=(Math.random()-.5)*.05;s.a=Math.max(.1,Math.min(1,s.a));x.globalAlpha=s.a;x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();}x.globalAlpha=1;requestAnimationFrame(draw);}draw();
+function draw(){x.clearRect(0,0,W,H);for(const s of stars){s.a+=(Math.random()-.5)*.05;s.a=Math.max(.1,Math.min(1,s.a));x.globalAlpha=s.a;x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();}x.globalAlpha=1;drawConstellation();requestAnimationFrame(draw);}draw();
+function starCenter(i){const r=starEls[i].getBoundingClientRect();return [r.left+r.width/2, r.top+r.height/2];}
+function drawConstellation(){
+ if(foundIdx.length<2)return;
+ x.save();x.lineWidth=2;x.strokeStyle='rgba(255,180,220,.5)';x.shadowColor='#ff9ec4';x.shadowBlur=12;
+ x.beginPath();
+ for(let i=0;i<foundIdx.length;i++){const[px,py]=starCenter(foundIdx[i]);i?x.lineTo(px,py):x.moveTo(px,py);}
+ x.stroke();
+ x.shadowBlur=16;x.fillStyle='rgba(255,214,238,.95)';
+ for(const idx of foundIdx){const[px,py]=starCenter(idx);x.beginPath();x.arc(px,py,2.6,0,7);x.fill();}
+ x.restore();
+}
 
 const notes=[
  "Your smile? — simply the best. 😄 Don't tell anyone, but it genuinely is. ✨",
@@ -124,7 +232,7 @@ positions.forEach((p,i)=>{
  s.style.left=p[0]+'vw';s.style.top=p[1]+'vh';s.style.animationDelay=(i*.4)+'s';
  s.onclick=(ev)=>{
   if(s.classList.contains('done'))return;
-  s.classList.add('done');s.textContent='💖';got++;
+  s.classList.add('done');s.textContent='💖';got++;foundIdx.push(i);
   document.getElementById('intro').classList.add('dim');
   starFx(ev.clientX,ev.clientY);
   const m=document.getElementById('msg');
@@ -134,7 +242,7 @@ positions.forEach((p,i)=>{
   m.classList.add('show');
   if(got===5){document.getElementById('msgBtn').style.display='inline-block';}
  };
- document.body.appendChild(s);
+ starEls.push(s);document.body.appendChild(s);
 });
 // tap-elsewhere keeps card; card itself closes on its own tap so a hidden star behind it can be reached
 document.getElementById('msg').addEventListener('click',function(e){if(e.target===this&&document.getElementById('msgBtn').style.display==='none')this.classList.remove('show');});
@@ -169,9 +277,55 @@ function startSky(){
 }
 function shootingStar(){
  oneShooter();
- setTimeout(()=>{document.getElementById('final').classList.add('show');burst();startSky();},1500);
+ setTimeout(()=>{document.getElementById('final').classList.add('show');revealLetter();burst();startSky();},1500);
 }
+function revealLetter(){
+ const ps=document.querySelectorAll('.final .letter p');
+ ps.forEach((p,i)=>setTimeout(()=>p.classList.add('in'),300+i*520));
+ setTimeout(()=>document.getElementById('proposal').classList.add('in'),300+ps.length*520);
+}
+/* tap-to-begin */
+function begin(){started=true;trapHistory();document.getElementById('enter').classList.add('hide');startAmbient();}
+document.getElementById('enterBtn').addEventListener('click',begin);
+/* ambient shooting stars during the hunt */
+let ambient=null;
+function startAmbient(){if(ambient)return;ambient=setInterval(()=>{if(Math.random()<0.6)oneShooter();},4200);}
+/* sparkle trail following the finger/cursor */
+let lastTrail=0;
+function trail(cx,cy){const e=document.createElement('div');e.className='spark';e.textContent='✨';e.style.left=cx+'px';e.style.top=cy+'px';e.style.fontSize=(10+Math.random()*8)+'px';document.body.appendChild(e);
+ e.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:.85},{transform:'translate(-50%,-50%) scale(.3)',opacity:0}],{duration:620,easing:'ease-out'});setTimeout(()=>e.remove(),660);}
+addEventListener('pointermove',e=>{const n=Date.now();if(n-lastTrail<60)return;lastTrail=n;trail(e.clientX,e.clientY);});
 function burst(){const s=['⭐','✨','💜','🌠','💫','💖'];for(let k=0;k<32;k++){let e=document.createElement('span');e.textContent=s[Math.floor(Math.random()*s.length)];e.style.position='fixed';e.style.left=Math.random()*100+'vw';e.style.top='-30px';e.style.fontSize=(16+Math.random()*20)+'px';e.style.zIndex=9;e.style.pointerEvents='none';const spin=(Math.random()<.5?-1:1)*(360+Math.random()*540),sway=(Math.random()-.5)*160;document.body.appendChild(e);e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${sway}px,115vh) rotate(${spin}deg)`,opacity:0}],{duration:3200+Math.random()*2600,easing:'ease-in'});setTimeout(()=>e.remove(),6200);}}
+
+/* ---- The proposal ---- */
+function dodge(e){
+ if(e&&e.preventDefault)e.preventDefault();
+ const b=document.getElementById('noBtn');
+ const dx=(Math.random()-.5)*180, dy=(Math.random()-.5)*90;
+ b.style.transform=`translate(${dx}px,${dy}px) rotate(${(Math.random()-.5)*16}deg)`;
+ const small=document.getElementById('qsmall');
+ small.innerHTML=animEmoji(["Haha, nice try! 😄","Can't catch that one! 😜","Nope, only one real answer 💜","Come on… you know it's a Yes 🥰"][Math.floor(Math.random()*4)]);
+}
+let party=null;
+function sayYes(){
+ answered=true;bumpCount();
+ document.getElementById('opts').style.display='none';
+ document.getElementById('qsmall').style.display='none';
+ document.getElementById('qbig').innerHTML=animEmoji('You said YES! 🥳💍');
+ document.getElementById('ans').innerHTML=animEmoji("You just made me the happiest, Komal. 💜 Forever starts now… and I can't stop smiling. 🥰✨");
+ startParty();
+}
+function partyShower(){
+ const s=['💜','💍','🥰','✨','🌟','💖','🎉','💫'];
+ for(let k=0;k<14;k++){let e=document.createElement('span');e.textContent=s[Math.floor(Math.random()*s.length)];
+  e.style.position='fixed';e.style.left=Math.random()*100+'vw';e.style.top='-30px';e.style.fontSize=(18+Math.random()*22)+'px';e.style.zIndex=9;e.style.pointerEvents='none';
+  const spin=(Math.random()<.5?-1:1)*(360+Math.random()*540),sway=(Math.random()-.5)*160;
+  document.body.appendChild(e);
+  e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${sway}px,115vh) rotate(${spin}deg)`,opacity:0}],{duration:3400+Math.random()*2200,easing:'ease-in'});
+  setTimeout(()=>e.remove(),6000);
+ }
+}
+function startParty(){ if(party)return; partyShower(); party=setInterval(partyShower,2000); }
 </script>
 </body>
 </html>
