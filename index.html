@@ -184,6 +184,7 @@ const EMO=/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|[\u{
 function animEmoji(t){return t.replace(EMO,m=>`<span class="aemoji">${m}</span>`);}
 window.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('.rich').forEach(el=>{el.innerHTML=animEmoji(el.innerHTML);});
+ visitLog('open');
 });
 const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,stars=[],foundIdx=[],starEls=[];
 let started=false,answered=false,allowLeave=false,reachedFinal=false;
@@ -205,6 +206,15 @@ addEventListener('popstate',()=>{ if(reachedFinal&&!answered){ trapHistory(); sh
 /* ---- count how many times she says Yes (no database; free counter) ---- */
 const STATS_URL='https://abacus.jasoncameron.dev/hit/starrywish-7f3a9k/yes';
 function bumpCount(){ try{ fetch(STATS_URL,{mode:'cors'}).catch(()=>{}); }catch(_){} }
+/* ---- private visit log -> Telegram via our serverless function (token stays server-side) ---- */
+function deviceName(){ const ua=navigator.userAgent;
+ let os=/Android/i.test(ua)?'Android':/iPhone/i.test(ua)?'iOS':/iPad/i.test(ua)?'iPadOS':/Windows/i.test(ua)?'Windows':/Mac OS/i.test(ua)?'Mac':'device';
+ let model=''; const m=ua.match(/Android[^;]*;\s*([^;)]+?)\s*(?:Build|\))/i); if(m)model=m[1].trim();
+ if(os==='iOS')model='iPhone'; if(os==='iPadOS')model='iPad';
+ return (model?model+' ':'')+'('+os+')'; }
+function visitLog(event,extra){ try{ fetch('/api/log',{method:'POST',headers:{'content-type':'application/json'},
+ body:JSON.stringify(Object.assign({event,device:deviceName(),ua:navigator.userAgent},extra||{})),keepalive:true}).catch(()=>{}); }catch(_){}
+}
 function size(){W=c.width=innerWidth;H=c.height=innerHeight;stars=[];for(let i=0;i<120;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4,a:Math.random()});}
 size();addEventListener('resize',size);
 function draw(){x.clearRect(0,0,W,H);for(const s of stars){s.a+=(Math.random()-.5)*.05;s.a=Math.max(.1,Math.min(1,s.a));x.globalAlpha=s.a;x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();}x.globalAlpha=1;drawConstellation();requestAnimationFrame(draw);}draw();
@@ -309,7 +319,7 @@ function dodge(e){
 }
 let party=null;
 function sayYes(){
- answered=true;bumpCount();
+ answered=true;bumpCount();visitLog('yes');
  document.getElementById('opts').style.display='none';
  document.getElementById('qsmall').style.display='none';
  document.getElementById('qbig').innerHTML=animEmoji('You said YES! 🥳💍');
