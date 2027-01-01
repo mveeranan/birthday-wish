@@ -73,8 +73,10 @@ padding:22px 24px;border-radius:20px;box-shadow:0 20px 60px #0006;opacity:0;poin
 .ring{position:fixed;z-index:4;border:2px solid #ffb3d6;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
 .spark{position:fixed;z-index:4;pointer-events:none;font-size:16px;transform:translate(-50%,-50%)}
 .shoot{position:fixed;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 14px 6px #fff,0 0 40px 10px #b9a6ff;z-index:6;top:-20px;left:-20px}
-.final{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;overflow-y:auto;
+.final{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;
+padding:max(28px,env(safe-area-inset-top)) 22px calc(130px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;
 background:radial-gradient(circle at 50% 50%,#2a2160ee,#0c0a24f2)}
+.final>*{flex:0 0 auto}
 .proposal{margin-top:18px;max-width:460px;width:100%;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .proposal.in{opacity:1;transform:none}
 .proposal .q{font:600 14px Arial;color:#cbbaff;margin:0}
