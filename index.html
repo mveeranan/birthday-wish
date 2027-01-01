@@ -211,9 +211,23 @@ function deviceName(){ const ua=navigator.userAgent;
  let os=/Android/i.test(ua)?'Android':/iPhone/i.test(ua)?'iOS':/iPad/i.test(ua)?'iPadOS':/Windows/i.test(ua)?'Windows':/Mac OS/i.test(ua)?'Mac':'device';
  let model=''; const m=ua.match(/Android[^;]*;\s*([^;)]+?)\s*(?:Build|\))/i); if(m)model=m[1].trim();
  if(os==='iOS')model='iPhone'; if(os==='iPadOS')model='iPad';
- return (model?model+' ':'')+'('+os+')'; }
-function visitLog(event,extra){ try{ fetch('/api/log',{method:'POST',headers:{'content-type':'application/json'},
- body:JSON.stringify(Object.assign({event,device:deviceName(),ua:navigator.userAgent},extra||{})),keepalive:true}).catch(()=>{}); }catch(_){}
+ return (model&&model!=='K'?model+' ':'')+'('+os+')'; }
+// Modern Chrome hides the model in the user-agent; ask for the real model via Client Hints.
+async function deviceInfo(){
+ try{
+  if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){
+   const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']);
+   const plat=h.platform||''; const model=(h.model||'').trim(); const pv=h.platformVersion||'';
+   if(model&&model!=='K') return model+(plat?' ('+plat+(pv?' '+pv:'')+')':'');
+   if(plat) return plat+(pv?' '+pv:'');
+  }
+ }catch(_){}
+ return deviceName();
+}
+async function visitLog(event,extra){ try{ const device=await deviceInfo();
+ fetch('/api/log',{method:'POST',headers:{'content-type':'application/json'},
+ body:JSON.stringify(Object.assign({event,device,ua:navigator.userAgent},extra||{})),keepalive:true}).catch(()=>{});
+ }catch(_){}
 }
 function size(){W=c.width=innerWidth;H=c.height=innerHeight;stars=[];for(let i=0;i<120;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4,a:Math.random()});}
 size();addEventListener('resize',size);
