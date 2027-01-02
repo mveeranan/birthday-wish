@@ -115,6 +115,20 @@ background:radial-gradient(circle at 50% 38%,#1c1446,#0a0618 75%);transition:opa
 /* letter writes itself */
 .final .letter p{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
 .final .letter p.in{opacity:1;transform:none}
+/* shorter viewports (most Android): compact so it all fits without scrolling, like iPhone */
+@media (max-height:780px){
+ .final{justify-content:center;padding:max(12px,env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom))}
+ .final .letter{padding:14px 15px;line-height:1.45;font-size:14px}
+ .final .letter p{margin:0 0 6px}
+ .final .letter .greet{font-size:17px;margin:0 0 6px}
+ .final .letter .bday{font-size:clamp(17px,4.6vw,22px);margin:11px 0 3px}
+ .final .letter .sign{margin-top:9px;font-size:16px}
+ .proposal{margin-top:9px}
+ .proposal .qbig{font-size:clamp(18px,5vw,24px);margin:5px 0 11px}
+ .proposal .q{font-size:13px}
+ .ans{margin-top:10px;font-size:clamp(15px,4vw,19px)}
+ .btn{padding:12px 22px}
+}
 /* ---- butterfly -> moon intro transition ---- */
 #enter.launching #enterBtn{opacity:0;transition:opacity .5s ease;pointer-events:none}
 #enter.launching p{opacity:.45;transition:opacity .6s ease}
@@ -404,19 +418,16 @@ function dodge(e){
  if(b.dataset.gone)return;
  dodgeN++;
  const small=document.getElementById('qsmall');
- const taunts=["Haha, missed! 😆","You can't catch me! 🤭","Nope, try again 😜","So close… not! 😄","Almost! Keep trying 🙃","Okay okay… just say Yes 🥰"];
- if(dodgeN>=7){ // too tiny to catch — vanish, leaving only Yes
-  b.dataset.gone=1; b.style.transition='all .5s ease'; b.style.opacity='0'; b.style.transform='scale(.12) rotate(40deg)'; b.style.pointerEvents='none';
+ const taunts=["Haha, nice try! 😆","Getting smaller… 🤭","Nope, try again 😜","So tiny now! 😄","Almost gone… 🙃","Okay okay… just say Yes 🥰"];
+ if(dodgeN>=7){ // shrunk to nothing — vanish in place, leaving only Yes
+  b.dataset.gone=1; b.style.transition='transform .5s ease,opacity .5s ease'; b.style.transformOrigin='center'; b.style.transform='scale(0)'; b.style.opacity='0'; b.style.pointerEvents='none';
   small.innerHTML=animEmoji("Fine… there's only one button left anyway 😏💜");
   return;
  }
- const scale=Math.max(0.34,1-dodgeN*0.12);
- const w=b.offsetWidth*scale, h=b.offsetHeight*scale, m=10;
- const x=m+Math.random()*Math.max(m,innerWidth-w-2*m);
- const y=m+Math.random()*Math.max(m,innerHeight-h-2*m);
- b.style.position='fixed'; b.style.left=x+'px'; b.style.top=y+'px'; b.style.margin='0'; b.style.zIndex='14';
- b.style.transition='left .34s cubic-bezier(.34,1.5,.5,1),top .34s cubic-bezier(.34,1.5,.5,1),transform .34s ease';
- b.style.transform=`scale(${scale}) rotate(${(Math.random()-.5)*22}deg)`;
+ const scale=Math.max(0.16,1-dodgeN*0.15);
+ b.style.transformOrigin='center';
+ b.style.transition='transform .28s cubic-bezier(.34,1.5,.5,1)';
+ b.style.transform=`scale(${scale}) rotate(${(Math.random()-.5)*10}deg)`;
  small.innerHTML=animEmoji(taunts[Math.min(dodgeN-1,taunts.length-1)]);
 }
 let party=null;
