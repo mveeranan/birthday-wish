@@ -343,7 +343,7 @@ function begin(){
 }
 function moonRect(){const m=document.querySelector('#enter .em').getBoundingClientRect();return [m.left+m.width/2,m.top+m.height/2];}
 // landing point: the upper rim of the crescent, not its center
-function moonTop(){const m=document.querySelector('#enter .em').getBoundingClientRect();return [m.left+m.width*0.50, m.top+m.height*0.08];}
+function moonTop(){const m=document.querySelector('#enter .em').getBoundingClientRect();return [m.left+m.width*0.52, m.top+m.height*0.52];}
 function flyButterfly(){
  const [mx,my]=moonTop();
  const sx=innerWidth/2, sy=innerHeight*0.60;
@@ -397,13 +397,27 @@ addEventListener('pointermove',e=>{const n=Date.now();if(n-lastTrail<60)return;l
 function burst(){const s=['⭐','✨','💜','🌠','💫','💖'];for(let k=0;k<32;k++){let e=document.createElement('span');e.textContent=s[Math.floor(Math.random()*s.length)];e.style.position='fixed';e.style.left=Math.random()*100+'vw';e.style.top='-30px';e.style.fontSize=(16+Math.random()*20)+'px';e.style.zIndex=9;e.style.pointerEvents='none';const spin=(Math.random()<.5?-1:1)*(360+Math.random()*540),sway=(Math.random()-.5)*160;document.body.appendChild(e);e.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${sway}px,115vh) rotate(${spin}deg)`,opacity:0}],{duration:3200+Math.random()*2600,easing:'ease-in'});setTimeout(()=>e.remove(),6200);}}
 
 /* ---- The proposal ---- */
+let dodgeN=0;
 function dodge(e){
  if(e&&e.preventDefault)e.preventDefault();
  const b=document.getElementById('noBtn');
- const dx=(Math.random()-.5)*180, dy=(Math.random()-.5)*90;
- b.style.transform=`translate(${dx}px,${dy}px) rotate(${(Math.random()-.5)*16}deg)`;
+ if(b.dataset.gone)return;
+ dodgeN++;
  const small=document.getElementById('qsmall');
- small.innerHTML=animEmoji(["Haha, nice try! 😄","Can't catch that one! 😜","Nope, only one real answer 💜","Come on… you know it's a Yes 🥰"][Math.floor(Math.random()*4)]);
+ const taunts=["Haha, missed! 😆","You can't catch me! 🤭","Nope, try again 😜","So close… not! 😄","Almost! Keep trying 🙃","Okay okay… just say Yes 🥰"];
+ if(dodgeN>=7){ // too tiny to catch — vanish, leaving only Yes
+  b.dataset.gone=1; b.style.transition='all .5s ease'; b.style.opacity='0'; b.style.transform='scale(.12) rotate(40deg)'; b.style.pointerEvents='none';
+  small.innerHTML=animEmoji("Fine… there's only one button left anyway 😏💜");
+  return;
+ }
+ const scale=Math.max(0.34,1-dodgeN*0.12);
+ const w=b.offsetWidth*scale, h=b.offsetHeight*scale, m=10;
+ const x=m+Math.random()*Math.max(m,innerWidth-w-2*m);
+ const y=m+Math.random()*Math.max(m,innerHeight-h-2*m);
+ b.style.position='fixed'; b.style.left=x+'px'; b.style.top=y+'px'; b.style.margin='0'; b.style.zIndex='14';
+ b.style.transition='left .34s cubic-bezier(.34,1.5,.5,1),top .34s cubic-bezier(.34,1.5,.5,1),transform .34s ease';
+ b.style.transform=`scale(${scale}) rotate(${(Math.random()-.5)*22}deg)`;
+ small.innerHTML=animEmoji(taunts[Math.min(dodgeN-1,taunts.length-1)]);
 }
 let party=null;
 function sayYes(){
