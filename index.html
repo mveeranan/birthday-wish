@@ -81,7 +81,8 @@ background:radial-gradient(circle at 50% 50%,#2a2160ee,#0c0a24f2)}
 .proposal.in{opacity:1;transform:none}
 .proposal .q{font:600 14px Arial;color:#cbbaff;margin:0}
 .proposal .qbig{font-size:clamp(20px,5.6vw,28px);color:#fff;margin:8px 0 18px;text-shadow:0 0 20px #ff9ec4aa}
-.opts{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;position:relative;min-height:70px}
+.opts{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:nowrap;position:relative;min-height:60px}
+.opts .btn{white-space:nowrap;transition:font-size .3s ease,padding .3s ease,max-width .3s ease,opacity .3s ease,transform .3s ease}
 .btn.yes{background:linear-gradient(135deg,#ff6fae,#c7418a);box-shadow:0 8px 24px #d14f8a66;animation:btnPulse 2.2s ease-in-out infinite}
 .btn.no{background:#fff;color:#a94770;border:1px solid #f0bfd0;box-shadow:none;position:relative;transition:transform .18s ease}
 .ans{margin-top:16px;font-size:clamp(17px,4.6vw,22px);line-height:1.5;color:#fff;min-height:26px}
@@ -117,7 +118,9 @@ background:radial-gradient(circle at 50% 38%,#1c1446,#0a0618 75%);transition:opa
 .final .letter p.in{opacity:1;transform:none}
 /* shorter viewports (most Android): compact so it all fits without scrolling, like iPhone */
 @media (max-height:780px){
- .final{justify-content:center;padding:max(12px,env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom))}
+ .final{justify-content:flex-start;padding:max(12px,env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom))}
+ .opts{gap:9px;min-height:54px}
+ .opts .btn{padding:11px 16px;font-size:14px}
  .final .letter{padding:15px 16px;line-height:1.5;font-size:14.5px;border-radius:18px}
  .final .letter p{margin:0 0 7px}
  .final .letter .greet{font-size:17.5px;margin:0 0 8px}
@@ -417,16 +420,18 @@ function dodge(e){
  if(b.dataset.gone)return;
  dodgeN++;
  const small=document.getElementById('qsmall');
- const taunts=["Haha, nice try! 😆","Getting smaller… 🤭","Nope, try again 😜","So tiny now! 😄","Almost gone… 🙃","Okay okay… just say Yes 🥰"];
- if(dodgeN>=7){ // shrunk to nothing — vanish in place, leaving only Yes
-  b.dataset.gone=1; b.style.transition='transform .5s ease,opacity .5s ease'; b.style.transformOrigin='center'; b.style.transform='scale(0)'; b.style.opacity='0'; b.style.pointerEvents='none';
-  small.innerHTML=animEmoji("Fine… there's only one button left anyway 😏💜");
+ const taunts=["Haha, nice try! 😆","Getting smaller… 🤭","Nope, try again 😜","So tiny now! 😄","Okay okay… just say Yes 🥰"];
+ if(dodgeN>=6){ // shrinks away — Yes slides to the center, alone
+  b.dataset.gone=1; b.style.overflow='hidden'; b.style.maxWidth='0'; b.style.padding='0'; b.style.margin='0'; b.style.fontSize='0'; b.style.border='none'; b.style.opacity='0'; b.style.pointerEvents='none';
+  small.innerHTML=animEmoji("Fine… only one button left anyway 😏💜");
+  setTimeout(()=>{ b.style.display='none'; },340);
   return;
  }
- const scale=Math.max(0.16,1-dodgeN*0.15);
- b.style.transformOrigin='center';
- b.style.transition='transform .28s cubic-bezier(.34,1.5,.5,1)';
- b.style.transform=`scale(${scale}) rotate(${(Math.random()-.5)*10}deg)`;
+ // shrink the button's real size so the flex row re-centers and Yes drifts toward the middle
+ const fs=Math.max(8,14-dodgeN*1.5);
+ const pv=Math.max(4,11-dodgeN*1.6);
+ b.style.whiteSpace='nowrap'; b.style.overflow='hidden';
+ b.style.fontSize=fs+'px'; b.style.padding=pv+'px '+Math.round(pv*1.7)+'px';
  small.innerHTML=animEmoji(taunts[Math.min(dodgeN-1,taunts.length-1)]);
 }
 let party=null;
