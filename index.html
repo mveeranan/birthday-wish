@@ -117,17 +117,16 @@ background:radial-gradient(circle at 50% 38%,#1c1446,#0a0618 75%);transition:opa
 .final .letter p.in{opacity:1;transform:none}
 /* shorter viewports (most Android): compact so it all fits without scrolling, like iPhone */
 @media (max-height:780px){
- .final{justify-content:center;padding:max(12px,env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom))}
- .final .letter{padding:14px 15px;line-height:1.45;font-size:14px}
- .final .letter p{margin:0 0 6px}
- .final .letter .greet{font-size:17px;margin:0 0 6px}
- .final .letter .bday{font-size:clamp(17px,4.6vw,22px);margin:11px 0 3px}
- .final .letter .sign{margin-top:9px;font-size:16px}
- .proposal{margin-top:9px}
- .proposal .qbig{font-size:clamp(18px,5vw,24px);margin:5px 0 11px}
+ .final{justify-content:center;padding:max(12px,env(safe-area-inset-top)) 20px calc(14px + env(safe-area-inset-bottom))}
+ .final .letter{padding:15px 16px;line-height:1.5;font-size:14.5px;border-radius:18px}
+ .final .letter p{margin:0 0 7px}
+ .final .letter .greet{font-size:17.5px;margin:0 0 8px}
+ .final .letter .bday{font-size:clamp(18px,4.8vw,23px);margin:12px 0 4px}
+ .final .letter .sign{margin-top:10px;font-size:16.5px}
+ .proposal{margin-top:11px}
+ .proposal .qbig{font-size:clamp(19px,5vw,25px);margin:6px 0 11px}
  .proposal .q{font-size:13px}
- .ans{margin-top:10px;font-size:clamp(15px,4vw,19px)}
- .btn{padding:12px 22px}
+ .ans{margin-top:11px;font-size:clamp(15px,4vw,19px)}
 }
 /* ---- butterfly -> moon intro transition ---- */
 #enter.launching #enterBtn{opacity:0;transition:opacity .5s ease;pointer-events:none}
