@@ -414,10 +414,15 @@ function burst(){const s=['⭐','✨','💜','🌠','💫','💖'];for(let k=0;k
 
 /* ---- The proposal ---- */
 let dodgeN=0;
+function guardYes(){ // stop a stray tap from landing on Yes when friends shrinks/moves under the finger
+ const y=document.getElementById('opts').querySelector('.btn.yes');
+ if(y){ y.style.pointerEvents='none'; clearTimeout(y._guard); y._guard=setTimeout(()=>{y.style.pointerEvents='';},600); }
+}
 function dodge(e){
  if(e&&e.preventDefault)e.preventDefault();
  const b=document.getElementById('noBtn');
  if(b.dataset.gone)return;
+ guardYes();
  dodgeN++;
  const small=document.getElementById('qsmall');
  const taunts=["Haha, nice try! 😆","Getting smaller… 🤭","Nope, try again 😜","So tiny now! 😄","Okay okay… just say Yes 🥰"];
