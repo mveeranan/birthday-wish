@@ -231,7 +231,7 @@ const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,stars=[],fou
 let started=false,answered=false,allowLeave=false,reachedFinal=false;
 /* ---- emotional "please don't leave" modal (only once the final/proposal page is reached) ---- */
 function showLeave(){ if(reachedFinal&&!answered){document.getElementById('leaveModal').classList.add('show');} }
-function stayHere(){ document.getElementById('leaveModal').classList.remove('show'); }
+function stayHere(){ document.getElementById('leaveModal').classList.remove('show'); if(reachedFinal&&!answered) trapHistory(); }
 function leaveAnyway(){ allowLeave=true; location.reload(); }
 function trapHistory(){ try{history.pushState(null,'',location.href);}catch(_){ } }
 // keyboard refresh (F5 / Ctrl+R / Cmd+R)
@@ -241,7 +241,7 @@ addEventListener('keydown',e=>{
  }
 });
 // back button / swipe-back
-addEventListener('popstate',()=>{ if(reachedFinal&&!answered){ trapHistory(); showLeave(); } });
+addEventListener('popstate',()=>{ if(reachedFinal&&!answered){ showLeave(); /* re-arm a moment later (pushState during a back gesture is ignored on mobile) */ setTimeout(()=>{ if(reachedFinal&&!answered) trapHistory(); },60); } });
 // (Option B) No native grey "Reload site?" box. Pull-to-refresh is blocked via CSS,
 // back-button and F5/Ctrl+R show the sweet modal; the address-bar reload stays unguarded by design.
 /* ---- count how many times she says Yes (no database; free counter) ---- */
@@ -343,7 +343,7 @@ function startSky(){
 }
 function shootingStar(){
  oneShooter();
- setTimeout(()=>{document.getElementById('final').classList.add('show');reachedFinal=true;trapHistory();revealLetter();burst();startSky();},1500);
+ setTimeout(()=>{document.getElementById('final').classList.add('show');reachedFinal=true;trapHistory();trapHistory();revealLetter();burst();startSky();},1500);
 }
 function revealLetter(){
  const ps=document.querySelectorAll('.final .letter p');
